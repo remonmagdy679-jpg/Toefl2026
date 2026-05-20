@@ -1,0 +1,1317 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شريك التدريب لـ TOEFL 2026 iBT</title>
+    <!-- Tailwind CSS for high fidelity design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom styling to handle fonts and smooth scrolls -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap');
+        body {
+            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+        }
+        .english-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+
+    <!-- APP HEADER -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50 px-6 py-4 flex justify-between items-center flex-wrap gap-4">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-black text-xl shadow-lg shadow-indigo-500/20">
+                T
+            </div>
+            <div>
+                <h1 class="text-lg md:text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+                    شريك التدريب لـ TOEFL 2026 iBT
+                </h1>
+                <p class="text-xs text-slate-400">تحضير تفاعلي مجاني بالكامل مع مصحح الذكاء الاصطناعي</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <!-- API Key Status Button -->
+            <button id="api-key-btn" onclick="toggleApiKeyModal(true)" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-amber-500/30 bg-amber-950/30 text-amber-400">
+                <span>🔑 مفتاح الـ API مفقود</span>
+            </button>
+
+            <!-- CEFR Score Tracker -->
+            <div class="flex items-center gap-2.5 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800">
+                <div class="text-right">
+                    <span class="block text-[8px] uppercase text-slate-400 font-bold">مستواك الحالي</span>
+                    <span id="cefr-badge" class="text-[10px] font-bold text-indigo-300">B1 - متوسط</span>
+                </div>
+                <div class="h-8 w-10 bg-indigo-900/30 rounded flex items-center justify-center border border-indigo-500/20">
+                    <span id="estimated-score-val" class="text-sm font-bold text-indigo-200">3.5</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APP WRAPPER -->
+    <div class="flex-1 flex flex-col md:flex-row">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="w-full md:w-64 bg-slate-900/40 border-l border-slate-850 p-4 flex flex-col gap-2 shrink-0">
+            <p class="text-[10px] font-bold text-slate-500 uppercase px-3 tracking-wider mb-2">القائمة الرئيسية</p>
+            
+            <button id="nav-dashboard" onclick="switchTab('dashboard')" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-lg">
+                لوحة التقييم والخطة
+            </button>
+
+            <button id="nav-practice" onclick="switchTab('practice')" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800/60">
+                التدريب التفاعلي المطور
+            </button>
+
+            <button id="nav-tutor" onclick="switchTab('tutor')" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800/60">
+                مصحح الكتابة الحر
+            </button>
+
+            <div class="mt-auto border-t border-slate-800 pt-4">
+                <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 text-center">
+                    <p class="text-[10px] text-slate-400 font-bold">نموذج المحرك الذكي</p>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 mt-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Gemini 2.5 Flash
+                    </span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- APP MAIN CONTENT WINDOW -->
+        <main class="flex-1 p-6 md:p-8 max-w-5xl mx-auto w-full">
+            
+            <!-- ALERT BANNER FOR MISSING API KEY -->
+            <div id="api-warning-banner" class="bg-amber-950/20 border border-amber-500/20 px-5 py-3.5 rounded-2xl mb-6 flex flex-wrap justify-between items-center gap-3">
+                <p class="text-xs text-amber-300">
+                    ⚠️ <strong>تنبيه:</strong> للحصول على تقييمات تصحيحية ذكية حقيقية عبر الذكاء الاصطناعي (AI)، يرجى إدخال مفتاح الـ API المجاني الخاص بك من Google AI Studio.
+                </p>
+                <button onclick="toggleApiKeyModal(true)" class="text-xs font-bold text-amber-200 underline hover:text-white">
+                    إدخال المفتاح الآن
+                </button>
+            </div>
+
+            <!-- TAB 1: DASHBOARD -->
+            <section id="tab-dashboard" class="space-y-8">
+                <div class="bg-gradient-to-r from-indigo-950/40 to-slate-900 border border-indigo-500/20 rounded-3xl p-6 md:p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 space-y-4">
+                        <span class="inline-block bg-indigo-900/60 text-indigo-300 text-xs font-bold px-3 py-1 rounded-full border border-indigo-500/30">
+                            نسخة الويب المجانية لـ TOEFL 2026 iBT
+                        </span>
+                        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+                            ابدأ التدريب التكيفي وقيم مستواك الآن!
+                        </h2>
+                        <p class="text-sm md:text-base text-slate-300 max-w-2xl leading-relaxed">
+                            لقد قمنا بتصميم هذا التطبيق ليعكس تماماً شكل وتوزيع ومهام اختبار **TOEFL الجديد لعام 2026**. لن تضيع وقتك بعد الآن في كتابة مقالات طويلة أو قراءة نصوص ضخمة؛ الاختبار الآن أقصر بنسبة 50% وأكثر عملية، ومصححنا بالذكاء الاصطناعي يمنحك تقييماً فورياً حقيقياً لأجوبتك.
+                        </p>
+                        <div class="flex gap-4 pt-2">
+                            <button onclick="switchTab('practice')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm px-6 py-3 rounded-xl transition-all shadow-lg active:scale-95">
+                                ابدأ التدريب فوراً
+                            </button>
+                            <button onclick="toggleApiKeyModal(true)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm px-6 py-3 rounded-xl transition-all border border-slate-750">
+                                إعداد المفتاح المجاني (API)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROGRESS STATS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+                        <p class="text-xs text-slate-400 font-medium">الاستيعاب القرائي (Reading)</p>
+                        <p id="stat-reading" class="text-2xl font-bold mt-2 text-indigo-400">0%</p>
+                        <div class="w-full bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+                            <div id="bar-reading" class="bg-indigo-500 h-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+                        <p class="text-xs text-slate-400 font-medium">الفهم السمعي (Listening)</p>
+                        <p id="stat-listening" class="text-2xl font-bold mt-2 text-teal-400">0%</p>
+                        <div class="w-full bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+                            <div id="bar-listening" class="bg-teal-500 h-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+                        <p class="text-xs text-slate-400 font-medium">المهارة الكتابية (Writing)</p>
+                        <p id="stat-writing" class="text-2xl font-bold mt-2 text-violet-400">0%</p>
+                        <div class="w-full bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+                            <div id="bar-writing" class="bg-violet-500 h-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+                        <p class="text-xs text-slate-400 font-medium">التحدث والتواصل (Speaking)</p>
+                        <p id="stat-speaking" class="text-2xl font-bold mt-2 text-pink-400">0%</p>
+                        <div class="w-full bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+                            <div id="bar-speaking" class="bg-pink-500 h-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOEFL 2026 GUIDE -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        ما الجديد في TOEFL 2026؟ (التحديثات الرسمية)
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-900/40 border border-slate-800 p-5 rounded-2xl space-y-2">
+                            <h4 class="text-sm font-bold text-indigo-400">⚡ نظام الأسئلة التكيفي (Adaptive Design)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                في قسمي القراءة والاستماع، ستتغير صعوبة الأسئلة التالية ديناميكياً بناءً على دقة إجاباتك السابقة. الإجابة الصحيحة ترفع الصعوبة وتمنحك درجة أعلى، بينما الخطأ يوجهك لأسئلة أسهل لتقدير مستواك الدقيق بسرعة فائقة.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/40 border border-slate-800 p-5 rounded-2xl space-y-2">
+                            <h4 class="text-sm font-bold text-teal-400">🎓 إكمال الكلمات وحل الجمل</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                تم التخلص من قطع القراءة الطويلة المفرطة. تم إدراج مهام "Complete the Words" لملء الحروف الناقصة داخل فقرة سياقية، ومهام "Build a Sentence" لتركيب الجمل الأكاديمية واختبار القواعد السريعة.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/40 border border-slate-800 p-5 rounded-2xl space-y-2">
+                            <h4 class="text-sm font-bold text-violet-400">✉️ البريد الإلكتروني والمناقشات المهنية</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                مهام الكتابة لم تعد مقالاً إنشائياً طويلاً. يتطلب منك الآن صياغة بريد إلكتروني للجامعة خلال 7 دقائق (50-80 كلمة) والمشاركة في منتدى مناقشة أكاديمي (Academic Discussion) لإبداء رأيك بسرعة وفاعلية.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/40 border border-slate-800 p-5 rounded-2xl space-y-2">
+                            <h4 class="text-sm font-bold text-pink-400">🎤 المقابلة التفاعلية ومحاكاة التكرار</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                استمع إلى جمل وكررها بدقة (Listen & Repeat)، وتفاعل مع المقابل الشفهي الذكي (Take an Interview) الذي يطرح عليك أسئلة متابعة واقعية، مع التقييم الصارم للنطق والقواعد والطلاقة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: INTERACTIVE PRACTICE -->
+            <section id="tab-practice" class="space-y-6 hidden">
+                
+                <!-- Skill Tabs -->
+                <div class="flex bg-slate-900 p-1.5 rounded-2xl border border-slate-800 gap-1 overflow-x-auto">
+                    <button onclick="selectSkill('reading')" id="skill-reading" class="flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all whitespace-nowrap bg-indigo-600 text-white">📚 القراءة (Reading)</button>
+                    <button onclick="selectSkill('listening')" id="skill-listening" class="flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all whitespace-nowrap text-slate-400 hover:text-white">🎧 الاستماع (Listening)</button>
+                    <button onclick="selectSkill('writing')" id="skill-writing" class="flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all whitespace-nowrap text-slate-400 hover:text-white">✍️ الكتابة (Writing)</button>
+                    <button onclick="selectSkill('speaking')" id="skill-speaking" class="flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all whitespace-nowrap text-slate-400 hover:text-white">🗣️ التحدث (Speaking)</button>
+                </div>
+
+                <!-- Subtask Buttons -->
+                <div id="subtask-container" class="flex flex-wrap gap-2">
+                    <!-- Loaded dynamically based on skill -->
+                </div>
+
+                <!-- Exercise Content Box -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-6">
+                    <div>
+                        <h3 id="exercise-title" class="text-lg font-bold text-white mb-1">عنوان التمرين</h3>
+                        <p id="exercise-instruction" class="text-xs text-slate-400">التعليمات المحددة للقيام بالتمرين الحالي.</p>
+                    </div>
+
+                    <!-- Dynamic Inner Exercise Forms -->
+                    <div id="exercise-body" class="space-y-6">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Evaluation/Feedback Block -->
+                <div id="feedback-block" class="hidden animate-fade-in">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- TAB 3: CUSTOM WRITING TUTOR -->
+            <section id="tab-tutor" class="space-y-6 hidden">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="h-12 w-12 bg-indigo-900/40 border border-indigo-500/20 rounded-2xl flex items-center justify-center text-indigo-300">
+                            ✍️
+                        </div>
+                        <div>
+                          <h3 class="text-lg font-bold text-white">مُصحح الكتابة الذكي الحر (Custom Writing Assessor)</h3>
+                          <p class="text-xs text-slate-400 font-semibold">انسخ أي نص أو موضوع كتابي خارجي هنا وسيقوم الذكاء الاصطناعي بتقييمه بجدول درجات TOEFL 2026 الجديد.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-300">موضوع أو سياق المهمة (Prompt):</label>
+                        <input type="text" id="custom-prompt" placeholder="مثال: Write an essay or respond to a professor discussing climate policies..." class="w-full bg-slate-950 text-slate-200 px-4 py-3 rounded-xl border border-slate-800 text-xs focus:outline-none focus:border-indigo-500">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-300">نص إجابتك (Your Essay/Response):</label>
+                        <textarea id="custom-response" class="w-full h-48 bg-slate-950 text-slate-200 p-4 rounded-2xl border border-slate-800 focus:outline-none focus:border-indigo-500 text-sm font-serif leading-relaxed" placeholder="Paste or write your English paragraph here..."></textarea>
+                    </div>
+
+                    <button onclick="evaluateCustomWriting()" id="tutor-submit-btn" class="w-full bg-indigo-600 hover:bg-indigo-500 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2">
+                        بدء الفحص اللغوي وتقييم الدرجة بالذكاء الاصطناعي 🚀
+                    </button>
+                </div>
+
+                <div id="tutor-feedback" class="hidden">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- API KEY MODAL -->
+    <div id="api-key-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl p-6 space-y-4 shadow-2xl">
+            <h3 class="text-base font-bold text-white">إدخال مفتاح الـ API المجاني لـ Gemini</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+                لتفعيل تقييمات الذكاء الاصطناعي مجاناً، اتبع الخطوات التالية:
+                <br /><br />
+                1. اذهب إلى <a href="https://aistudio.google.com/" target="_blank" class="text-indigo-400 underline font-bold">Google AI Studio</a> وسجل بحساب Gmail مجاناً.
+                <br />
+                2. اضغط على <strong>"Get API Key"</strong> وقم بنسخه.
+                <br />
+                3. الصقه هنا في الحقل أدناه. سيتم حفظه محلياً في متصفحك بشكل آمن تماماً وبدون مشاركته مع أي طرف خارجي.
+            </p>
+
+            <input type="password" id="api-key-input" placeholder="أدخل هنا مفتاح الـ API (AIzaSy...)" class="w-full bg-slate-950 text-slate-200 px-4 py-3 rounded-xl border border-slate-800 text-xs focus:outline-none focus:border-indigo-500 font-mono text-left" dir="ltr">
+
+            <div class="flex gap-2">
+                <button onclick="saveApiKey()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 py-2.5 rounded-xl font-bold text-xs text-white">
+                    حفظ المفتاح محلياً
+                </button>
+                <button onclick="clearApiKey()" class="bg-red-950/40 text-red-400 border border-red-500/20 px-4 rounded-xl text-xs font-bold">
+                    حذف
+                </button>
+                <button onclick="toggleApiKeyModal(false)" class="bg-slate-850 text-slate-300 px-4 rounded-xl text-xs">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-850 bg-slate-900/40 py-4 text-center text-[10px] text-slate-500">
+        <p>© 2026 TOEFL iBT 2026 Practice Companion. كود مستقل جاهز للتنزيل مجاناً.</p>
+    </footer>
+
+    <!-- MAIN APP CONTROLLER JAVASCRIPT -->
+    <script>
+        // GLOBAL STATE
+        const state = {
+            activeTab: 'dashboard',
+            selectedSkill: 'reading',
+            selectedTask: 'complete_words',
+            apiKey: localStorage.getItem('toefl_gemini_api_key') || '',
+            estimatedScore: parseFloat(localStorage.getItem('toefl_estimated_score')) || 3.5,
+            progressData: JSON.parse(localStorage.getItem('toefl_progress_data')) || {
+                reading: 0,
+                listening: 0,
+                writing: 0,
+                speaking: 0,
+                completedTasks: 0
+            },
+            // Exercises temp data
+            sentenceBuilderOrder: [],
+            wordCompletionState: {},
+            speakingTranscript: "",
+            emailText: "",
+            discussionText: ""
+        };
+
+        // DATABASE OF TOEFL 2026 QUESTIONS
+        const toeflQuestions = {
+            reading: {
+                complete_words: {
+                    title: "إكمال الكلمات الناقصة (Complete the Words)",
+                    instruction: "اقرأ النص الأكاديمي التالي وأكمل الحروف الناقصة في الكلمات المحددة باللون الأصفر ليكون النص صحيحاً نحوياً وسياقياً.",
+                    passage: "Climate change is a si__nificant challenge that af__ects ecosystems wor__wide. Rising tem__eratures are causing gla__iers to me__t and sea le__els to r__se rapidly, threatening coastal cities and wildlife ha__itats.",
+                    missingWords: {
+                        si__nificant: "significant",
+                        af__ects: "affects",
+                        wor__wide: "worldwide",
+                        tem__eratures: "temperatures",
+                        gla__iers: "glaciers",
+                        me__t: "melt",
+                        le__els: "levels",
+                        r__se: "rise",
+                        ha__itats: "habitats"
+                    }
+                },
+                daily_reading: {
+                    title: "القراءة اليومية (Read in Daily Life)",
+                    instruction: "اقرأ الإعلان أو البريد الإلكتروني السريع الوارد من حرم الجامعة، ثم أجب عن أسئلة الاختيار من متعدد بدقة.",
+                    passage: `To: All Campus Residents\nSubject: Scheduled Maintenance of Water Heaters\nDate: May 20, 2026\n\nPlease note that the hot water systems in East Residence Halls (Blocks A, B, and C) will be shut down for maintenance on Thursday, May 22, between 8:00 AM and 1:00 PM. We advise all residents to plan accordingly. Normal service is expected to resume by 1:30 PM. We apologize for any inconvenience caused.`,
+                    questions: [
+                        {
+                            question: "What is the primary purpose of this announcement?",
+                            options: [
+                                "To request residents to clean the East Hall's hot water systems themselves.",
+                                "To warn residents about an unexpected breakdown in the heating systems.",
+                                "To notify residents of a planned temporary disruption in hot water service.",
+                                "To invite campus residents to a meeting about dormitory energy efficiency."
+                            ],
+                            correct: 2,
+                            explanation: "الإعلان يخبر الطلاب بوضوح أن شبكة المياه الساخنة ستتوقف للصيانة المجدولة (scheduled maintenance) يوم الخميس."
+                        }
+                    ]
+                }
+            },
+            listening: {
+                response_choice: {
+                    title: "الاستماع واختيار الرد (Listen & Choose a Response)",
+                    instruction: "استمع للعبارة أو السؤال القصير (اضغط زر التشغيل لسماع المحاكاة الصوتية) واختر الرد المنطقي الأكثر ملاءمة للموقف.",
+                    audioPrompt: "Hey Sarah, have you finished the biochemistry project? Professor Miller said he won't accept any late submissions today after 4 PM.",
+                    options: [
+                        "Actually, the science building is next to the main campus library.",
+                        "Oh goodness! I thought we had until Friday. I need to run to the lab and submit it right away!",
+                        "Yes, I usually enjoy studying biochemistry during my spring semester.",
+                        "Professor Miller has lived in this city for over twenty years."
+                    ],
+                    correct: 1,
+                    explanation: "الرد الثاني هو الرد المنطقي الوحيد الذي يتفاعل مباشرة مع معلومة انتهاء وقت تسليم مشروع الكيمياء الحيوية في تمام الساعة 4 مساءً."
+                },
+                academic_talk: {
+                    title: "الاستماع لمُحاضرة أكاديمية (Listen to Academic Talk)",
+                    instruction: "استمع إلى مقطع من محاضرة أكاديمية قصيرة، ثم أجب عن أسئلة الفهم.",
+                    audioPrompt: "In today's lecture, we explore 'mutualism'—a symbiotic relationship where both species benefit. A classic example is the relationship between clownfish and sea anemones. The anemone provides the clownfish with protection from predators, while the clownfish defends the anemone against butterflyfish and provides nutrients through its waste.",
+                    questions: [
+                        {
+                            question: "What concept does the professor mainly illustrate using the example of clownfish and sea anemones?",
+                            options: [
+                                "A parasitic relationship where only one organism profits.",
+                                "An evolutionary competition for limited ocean space.",
+                                "Mutualism, where both involved species gain mutual advantages.",
+                                "The defensive capabilities of marine plants against chemical toxicity."
+                            ],
+                            correct: 2,
+                            explanation: "المحاضر يتحدث عن 'mutualism' وهي العلاقة التكافلية التي يستفيد منها الطرفان بالتساوي."
+                        }
+                    ]
+                }
+            },
+            writing: {
+                sentence_builder: {
+                    title: "بناء الجمل (Build a Sentence)",
+                    instruction: "قم بترتيب الكلمات المبعثرة بالضغط عليها لتكوين جملة أكاديمية صحيحة نحوياً وسياقياً.",
+                    scrambled: ["Although", "unexpected", "the", "results", "were", "found", "valuable", "insights", "the", "team", "research"],
+                    correctSentence: "Although the results were unexpected the research team found valuable insights",
+                    arabicTranslation: "على الرغم من أن النتائج كانت غير متوقعة، إلا أن فريق البحث وجد رؤى قيمة."
+                },
+                email_writing: {
+                    title: "كتابة بريد إلكتروني (Write an Email)",
+                    instruction: "لديك 7 دقائق لكتابة بريد إلكتروني رسمي قصير بناءً على الموقف التالي. اكتب ما بين 50 إلى 80 كلمة.",
+                    prompt: "You were absent from yesterday's Chemistry seminar because you had a medical appointment. Write an email to your instructor, Dr. Helen Vance, explaining your absence, expressing your apologies, and politely asking how you can catch up on the class activities and missed handouts."
+                },
+                academic_discussion: {
+                    title: "الكتابة لمناقشة أكاديمية (Write for Academic Discussion)",
+                    instruction: "لديك 10 دقائق لكتابة مشاركتك في لوحة النقاش الجامعية رداً على سؤال البروفيسور. اكتب ما لا يقل عن 100 كلمة.",
+                    prompt: `Professor: "This week we are discussing urban planning. Do you believe cities should invest more funds in expanding public transport (like buses and subways) or in improving roads for private car owners? Explain why."\n\nStudent A (Mike): "Expanding public transit is definitely better. It reduces city air pollution and helps low-income residents who can't afford private cars get to work efficiently."\nStudent B (Claire): "Actually, improving roads is crucial. Most business commerce relies on trucks and deliveries, and traffic jams waste millions of hours of productivity every single day."`
+                }
+            },
+            speaking: {
+                repeat_sentence: {
+                    title: "الاستماع والتكرار (Listen and Repeat)",
+                    instruction: "استمع إلى الجملة بدقة، ثم كررها بنفس النطق ومخارج الحروف. يمكنك كتابة ما سمعته أو تسجيل إجابتك ليقوم الذكاء الاصطناعي بتقييم نطقك وقواعدك.",
+                    audioPrompt: "The library will temporarily close early this evening for essential network maintenance.",
+                    expectedText: "The library will temporarily close early this evening for essential network maintenance."
+                },
+                interview: {
+                    title: "إجراء مقابلة محاكاة (Take an Interview)",
+                    instruction: "تخيل أنك في مقابلة منحة دراسية أو تبادل طلابي جامعي. استمع للسؤال وسجل إجابتك أو اكتبها بالتفصيل (من 45 إلى 60 ثانية للتحدث).",
+                    questionPrompt: "Why do you believe you are a strong candidate for this study abroad scholarship, and how will studying at our host institution benefit your future career goals?"
+                }
+            }
+        };
+
+        // LIFECYCLE & INITIALIZATION
+        window.onload = function() {
+            initApp();
+        };
+
+        function initApp() {
+            updateApiStatus();
+            updateScoresUI();
+            switchTab(state.activeTab);
+        }
+
+        // TAB SWITCHER
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            
+            // Toggle tab views
+            document.getElementById('tab-dashboard').classList.add('hidden');
+            document.getElementById('tab-practice').classList.add('hidden');
+            document.getElementById('tab-tutor').classList.add('hidden');
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Style nav buttons
+            const navs = ['dashboard', 'practice', 'tutor'];
+            navs.forEach(nav => {
+                const btn = document.getElementById(`nav-${nav}`);
+                if (nav === tabId) {
+                    btn.className = "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-lg";
+                } else {
+                    btn.className = "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800/60";
+                }
+            });
+
+            if (tabId === 'practice') {
+                selectSkill(state.selectedSkill);
+            }
+        }
+
+        // SAVE AND SYNC LOCAL STORAGE
+        function syncLocalStorage() {
+            localStorage.setItem('toefl_estimated_score', state.estimatedScore);
+            localStorage.setItem('toefl_progress_data', JSON.stringify(state.progressData));
+            updateScoresUI();
+        }
+
+        // UPDATE UI METRICS
+        function updateScoresUI() {
+            document.getElementById('estimated-score-val').innerText = state.estimatedScore.toFixed(1);
+            
+            // Calculate CEFR badge
+            let cefr = "A1 - مبتدئ";
+            if (state.estimatedScore >= 5.5) cefr = "C2 - متمكن متقدم";
+            else if (state.estimatedScore >= 5.0) cefr = "C1 - متقدم";
+            else if (state.estimatedScore >= 4.0) cefr = "B2 - فوق المتوسط";
+            else if (state.estimatedScore >= 3.0) cefr = "B1 - متوسط";
+            else if (state.estimatedScore >= 2.0) cefr = "A2 - تحت المتوسط";
+            
+            document.getElementById('cefr-badge').innerText = cefr;
+
+            // Update stats layout
+            document.getElementById('stat-reading').innerText = `${state.progressData.reading}%`;
+            document.getElementById('bar-reading').style.width = `${state.progressData.reading}%`;
+
+            document.getElementById('stat-listening').innerText = `${state.progressData.listening}%`;
+            document.getElementById('bar-listening').style.width = `${state.progressData.listening}%`;
+
+            document.getElementById('stat-writing').innerText = `${state.progressData.writing}%`;
+            document.getElementById('bar-writing').style.width = `${state.progressData.writing}%`;
+
+            document.getElementById('stat-speaking').innerText = `${state.progressData.speaking}%`;
+            document.getElementById('bar-speaking').style.width = `${state.progressData.speaking}%`;
+        }
+
+        // API KEY MANAGEMENT
+        function toggleApiKeyModal(show) {
+            const modal = document.getElementById('api-key-modal');
+            if (show) {
+                document.getElementById('api-key-input').value = state.apiKey;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('api-key-input').value.trim();
+            state.apiKey = key;
+            localStorage.setItem('toefl_gemini_api_key', key);
+            updateApiStatus();
+            toggleApiKeyModal(false);
+        }
+
+        function clearApiKey() {
+            state.apiKey = '';
+            localStorage.removeItem('toefl_gemini_api_key');
+            updateApiStatus();
+            toggleApiKeyModal(false);
+        }
+
+        function updateApiStatus() {
+            const btn = document.getElementById('api-key-btn');
+            const banner = document.getElementById('api-warning-banner');
+            if (state.apiKey) {
+                btn.className = "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-emerald-500/30 bg-emerald-950/30 text-emerald-400";
+                btn.innerHTML = `<span>🟢 مفتاح الـ API نشط</span>`;
+                banner.classList.add('hidden');
+            } else {
+                btn.className = "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-amber-500/30 bg-amber-950/30 text-amber-400 animate-pulse";
+                btn.innerHTML = `<span>🔑 إضافة مفتاح الـ API المجاني</span>`;
+                banner.classList.remove('hidden');
+            }
+        }
+
+        // TEXT TO SPEECH PLAYER
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("محرك تحويل النصوص لصوتيات غير مدعوم في متصفحك الحالي.");
+            }
+        }
+
+        // SKILL SELECTION
+        function selectSkill(skill) {
+            state.selectedSkill = skill;
+            
+            // Update Skill button highlights
+            const skills = ['reading', 'listening', 'writing', 'speaking'];
+            skills.forEach(s => {
+                const btn = document.getElementById(`skill-${s}`);
+                if (s === skill) {
+                    btn.className = "flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all whitespace-nowrap bg-indigo-600 text-white";
+                } else {
+                    btn.className = "flex-1 py-3 px-4 rounded-xl text-xs font-bold transition-all whitespace-nowrap text-slate-400 hover:text-white";
+                }
+            });
+
+            // Rebuild subtask selectors
+            const subtaskContainer = document.getElementById('subtask-container');
+            subtaskContainer.innerHTML = '';
+            
+            const tasks = Object.keys(toeflQuestions[skill]);
+            tasks.forEach((taskKey, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 rounded-xl text-xs font-medium transition-all border ${
+                    idx === 0 ? 'bg-slate-800 text-indigo-300 border-indigo-500/50' : 'bg-slate-900/40 text-slate-400 border-slate-800 hover:border-slate-700'
+                }`;
+                btn.innerText = toeflQuestions[skill][taskKey].title;
+                btn.onclick = () => selectTask(taskKey, btn);
+                subtaskContainer.appendChild(btn);
+            });
+
+            // Automatically select first task
+            selectTask(tasks[0], subtaskContainer.firstChild);
+        }
+
+        function selectTask(taskKey, btnElement) {
+            state.selectedTask = taskKey;
+            
+            // Update sibling button classes
+            const btns = btnElement.parentNode.children;
+            for (let b of btns) {
+                b.className = 'px-4 py-2 rounded-xl text-xs font-medium transition-all border bg-slate-900/40 text-slate-400 border-slate-800 hover:border-slate-700';
+            }
+            btnElement.className = 'px-4 py-2 rounded-xl text-xs font-medium transition-all border bg-slate-800 text-indigo-300 border-indigo-500/50';
+
+            // Clean up state
+            state.sentenceBuilderOrder = [];
+            state.wordCompletionState = {};
+            document.getElementById('feedback-block').classList.add('hidden');
+
+            // Render Exercise
+            renderExercise();
+        }
+
+        // RENDER EXERCISES DYNAMICALLY
+        function renderExercise() {
+            const task = toeflQuestions[state.selectedSkill][state.selectedTask];
+            document.getElementById('exercise-title').innerText = task.title;
+            document.getElementById('exercise-instruction').innerText = task.instruction;
+
+            const body = document.getElementById('exercise-body');
+            body.innerHTML = '';
+
+            // 1. COMPLETE THE WORDS
+            if (state.selectedSkill === 'reading' && state.selectedTask === 'complete_words') {
+                const passageDiv = document.createElement('div');
+                passageDiv.className = "bg-slate-950 p-6 rounded-2xl border border-slate-850 text-slate-300 leading-loose text-lg font-serif english-font";
+                
+                const words = task.passage.split(" ");
+                words.forEach((word, idx) => {
+                    const cleanWord = word.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
+                    const isMissing = task.missingWords[cleanWord];
+                    
+                    if (isMissing) {
+                        const span = document.createElement('span');
+                        span.className = "inline-block mx-1 bg-amber-500/10 border-b-2 border-amber-500 text-amber-200 px-1 py-0.5 rounded";
+                        span.innerText = cleanWord.split("__")[0];
+                        
+                        const input = document.createElement('input');
+                        input.type = "text";
+                        input.className = "w-16 bg-slate-900 text-amber-100 text-center font-bold font-mono focus:outline-none border border-slate-700 rounded mx-1 text-sm py-0.5";
+                        input.placeholder = "...";
+                        input.oninput = (e) => {
+                            state.wordCompletionState[cleanWord] = e.target.value;
+                        };
+                        
+                        span.appendChild(input);
+                        passageDiv.appendChild(span);
+                        passageDiv.appendChild(document.createTextNode(" "));
+                    } else {
+                        passageDiv.appendChild(document.createTextNode(word + " "));
+                    }
+                });
+
+                const submitBtn = document.createElement('button');
+                submitBtn.className = "w-full bg-indigo-600 hover:bg-indigo-500 py-3 rounded-xl font-bold text-sm transition-all";
+                submitBtn.innerText = "تحقق من صحة الإجابات والحروف";
+                submitBtn.onclick = gradeWordCompletion;
+
+                body.appendChild(passageDiv);
+                body.appendChild(submitBtn);
+            }
+
+            // 2. DAILY READING
+            else if (state.selectedSkill === 'reading' && state.selectedTask === 'daily_reading') {
+                const passageDiv = document.createElement('div');
+                passageDiv.className = "bg-slate-950 p-6 rounded-2xl border border-slate-850 text-slate-300 leading-relaxed font-mono text-sm whitespace-pre-wrap text-left english-font";
+                passageDiv.innerText = task.passage;
+
+                const qDiv = document.createElement('div');
+                qDiv.className = "space-y-4";
+                qDiv.innerHTML = `<p class="text-sm font-semibold text-slate-200 english-font">${task.questions[0].question}</p>`;
+
+                const optsGrid = document.createElement('div');
+                optsGrid.className = "grid grid-cols-1 gap-3";
+                
+                task.questions[0].options.forEach((opt, idx) => {
+                    optsGrid.innerHTML += `
+                        <button onclick="gradeMCQ(${idx}, ${task.questions[0].correct}, '${task.questions[0].explanation}', 'reading')" class="text-left px-5 py-3.5 rounded-xl bg-slate-950 border border-slate-850 hover:border-slate-700 transition-all text-xs text-slate-300 flex items-start gap-3 english-font">
+                            <span class="h-5 w-5 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                                ${String.fromCharCode(65 + idx)}
+                            </span>
+                            <span>${opt}</span>
+                        </button>
+                    `;
+                });
+
+                qDiv.appendChild(optsGrid);
+                body.appendChild(passageDiv);
+                body.appendChild(qDiv);
+            }
+
+            // 3. LISTEN & CHOOSE RESPONSE
+            else if (state.selectedSkill === 'listening' && state.selectedTask === 'response_choice') {
+                const audioBlock = document.createElement('div');
+                audioBlock.className = "bg-slate-950 p-6 rounded-2xl border border-slate-850 flex flex-col items-center justify-center text-center space-y-4";
+                audioBlock.innerHTML = `
+                    <div class="h-16 w-16 bg-indigo-900/30 border border-indigo-500/20 rounded-full flex items-center justify-center text-indigo-400 text-2xl">🎧</div>
+                    <p class="text-xs text-slate-400 max-w-md">اضغط على الزر أدناه لسماع صوت المحادثة التفاعلي، أو قم بقراءة النص المحاكي في حال تعذر الصوت.</p>
+                    <div class="flex gap-3">
+                        <button onclick="speak('${task.audioPrompt}')" class="bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 rounded-xl text-xs font-bold transition-all text-white">🔊 تشغيل الصوت (TTS)</button>
+                        <button onclick="toggleTranscript('listen-trans')" class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-medium text-slate-300 transition-all">عرض/إخفاء النص المكتوب</button>
+                    </div>
+                    <div id="listen-trans" class="hidden bg-slate-900/80 p-4 rounded-xl text-sm border border-slate-800 text-slate-300 text-left font-serif leading-relaxed w-full english-font">
+                        "${task.audioPrompt}"
+                    </div>
+                `;
+
+                const qDiv = document.createElement('div');
+                qDiv.className = "space-y-4";
+                qDiv.innerHTML = `<p class="text-sm font-semibold text-slate-200">Choose the best response to the speaker's statement:</p>`;
+
+                const optsGrid = document.createElement('div');
+                optsGrid.className = "grid grid-cols-1 gap-3";
+                task.options.forEach((opt, idx) => {
+                    optsGrid.innerHTML += `
+                        <button onclick="gradeMCQ(${idx}, ${task.correct}, '${task.explanation}', 'listening')" class="text-left px-5 py-3.5 rounded-xl bg-slate-950 border border-slate-850 hover:border-slate-700 transition-all text-xs text-slate-300 flex items-start gap-3 english-font">
+                            <span class="h-5 w-5 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                                ${String.fromCharCode(65 + idx)}
+                            </span>
+                            <span>${opt}</span>
+                        </button>
+                    `;
+                });
+
+                qDiv.appendChild(optsGrid);
+                body.appendChild(audioBlock);
+                body.appendChild(qDiv);
+            }
+
+            // 4. LISTEN TO ACADEMIC TALK
+            else if (state.selectedSkill === 'listening' && state.selectedTask === 'academic_talk') {
+                const audioBlock = document.createElement('div');
+                audioBlock.className = "bg-slate-950 p-6 rounded-2xl border border-slate-850 flex flex-col items-center justify-center text-center space-y-4";
+                audioBlock.innerHTML = `
+                    <div class="h-16 w-16 bg-teal-900/30 border border-teal-500/20 rounded-full flex items-center justify-center text-teal-400 text-2xl">🎓</div>
+                    <div class="flex gap-3">
+                        <button onclick="speak('${task.audioPrompt}')" class="bg-teal-600 hover:bg-teal-500 px-5 py-2.5 rounded-xl text-xs font-bold transition-all text-white">🔊 تشغيل المحاضرة صوتياً (TTS)</button>
+                        <button onclick="toggleTranscript('talk-trans')" class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-medium text-slate-300 transition-all">عرض/إخفاء النص الأكاديمي</button>
+                    </div>
+                    <div id="talk-trans" class="hidden bg-slate-900/80 p-4 rounded-xl text-sm border border-slate-800 text-slate-300 text-left font-serif leading-relaxed w-full english-font">
+                        "${task.audioPrompt}"
+                    </div>
+                `;
+
+                const qDiv = document.createElement('div');
+                qDiv.className = "space-y-4";
+                qDiv.innerHTML = `<p class="text-sm font-semibold text-slate-200 english-font">${task.questions[0].question}</p>`;
+
+                const optsGrid = document.createElement('div');
+                optsGrid.className = "grid grid-cols-1 gap-3";
+                task.questions[0].options.forEach((opt, idx) => {
+                    optsGrid.innerHTML += `
+                        <button onclick="gradeMCQ(${idx}, ${task.questions[0].correct}, '${task.questions[0].explanation}', 'listening')" class="text-left px-5 py-3.5 rounded-xl bg-slate-950 border border-slate-850 hover:border-slate-700 transition-all text-xs text-slate-300 flex items-start gap-3 english-font">
+                            <span class="h-5 w-5 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                                ${String.fromCharCode(65 + idx)}
+                            </span>
+                            <span>${opt}</span>
+                        </button>
+                    `;
+                });
+
+                qDiv.appendChild(optsGrid);
+                body.appendChild(audioBlock);
+                body.appendChild(qDiv);
+            }
+
+            // 5. SENTENCE BUILDER
+            else if (state.selectedSkill === 'writing' && state.selectedTask === 'sentence_builder') {
+                const outputBox = document.createElement('div');
+                outputBox.id = "sentence-output-box";
+                outputBox.className = "bg-slate-950 p-5 rounded-2xl border border-slate-850 min-h-20 flex flex-wrap gap-2 items-center justify-center english-font";
+                outputBox.innerHTML = `<p class="text-xs text-slate-500 font-medium">اضغط على الكلمات المبعثرة بالأسفل لبناء جملتك...</p>`;
+
+                const scrambleBox = document.createElement('div');
+                scrambleBox.id = "scramble-words-box";
+                scrambleBox.className = "flex flex-wrap gap-2 justify-center p-4 bg-slate-900/50 rounded-2xl border border-slate-800 english-font";
+                
+                task.scrambled.forEach((word) => {
+                    const btn = document.createElement('button');
+                    btn.className = "px-3 py-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded-xl text-sm transition-all";
+                    btn.innerText = word;
+                    btn.onclick = () => selectScrambleWord(word, btn);
+                    scrambleBox.appendChild(btn);
+                });
+
+                const controls = document.createElement('div');
+                controls.className = "flex gap-3";
+                controls.innerHTML = `
+                    <button onclick="gradeSentenceBuilder()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 py-3 rounded-xl font-bold text-sm transition-all">التحقق من صحة صياغة الجملة</button>
+                    <button onclick="resetSentenceBuilder()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-5 rounded-xl text-sm">إعادة تعيين</button>
+                `;
+
+                body.appendChild(outputBox);
+                body.appendChild(scrambleBox);
+                body.appendChild(controls);
+            }
+
+            // 6. EMAIL WRITING & 7. ACADEMIC DISCUSSION
+            else if (state.selectedSkill === 'writing' && (state.selectedTask === 'email_writing' || state.selectedTask === 'academic_discussion')) {
+                const promptBox = document.createElement('div');
+                promptBox.className = "bg-indigo-950/20 border border-indigo-500/25 p-5 rounded-2xl space-y-2";
+                
+                const wordLimits = state.selectedTask === 'email_writing' ? 'المطلوب: 50 - 80 كلمة' : 'المطلوب: 100+ كلمة';
+                promptBox.innerHTML = `
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-bold text-indigo-400">⏱️ مهمة مخصصة لـ TOEFL 2026</span>
+                        <span class="text-xs font-semibold text-slate-400">${wordLimits}</span>
+                    </div>
+                    <p class="text-sm text-slate-200 leading-relaxed font-medium font-serif english-font whitespace-pre-wrap">${task.prompt}</p>
+                `;
+
+                const textDiv = document.createElement('div');
+                textDiv.className = "space-y-2";
+                textDiv.innerHTML = `
+                    <div class="flex justify-between items-center text-xs text-slate-400">
+                        <label class="font-bold text-slate-300">اكتب استجابتك هنا:</label>
+                        <span id="word-count-view">عدد الكلمات: 0</span>
+                    </div>
+                    <textarea id="essay-text-area" class="w-full h-48 bg-slate-950 text-slate-200 p-4 rounded-2xl border border-slate-850 focus:outline-none focus:border-indigo-500 text-sm font-serif leading-relaxed english-font" placeholder="Write your submission here..."></textarea>
+                `;
+
+                const submitBtn = document.createElement('button');
+                submitBtn.id = "ai-eval-btn";
+                submitBtn.className = "w-full bg-indigo-600 hover:bg-indigo-500 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2";
+                submitBtn.innerText = "إرسال للتقييم الفوري بالذكاء الاصطناعي 🚀";
+                
+                if (state.selectedTask === 'email_writing') {
+                    submitBtn.onclick = () => {
+                        const val = document.getElementById('essay-text-area').value;
+                        evaluateWithGemini('Email Writing Response', val, task.prompt);
+                    };
+                } else {
+                    submitBtn.onclick = () => {
+                        const val = document.getElementById('essay-text-area').value;
+                        evaluateWithGemini('Academic Discussion Response', val, task.prompt);
+                    };
+                }
+
+                body.appendChild(promptBox);
+                body.appendChild(textDiv);
+                body.appendChild(submitBtn);
+
+                // Add instant word count listener
+                const ta = document.getElementById('essay-text-area');
+                ta.oninput = (e) => {
+                    const words = e.target.value.split(/\s+/).filter(Boolean).length;
+                    document.getElementById('word-count-view').innerText = `عدد الكلمات: ${words}`;
+                };
+            }
+
+            // 8. SPEAKING - REPEAT SENTENCE
+            else if (state.selectedSkill === 'speaking' && state.selectedTask === 'repeat_sentence') {
+                const repeatBox = document.createElement('div');
+                repeatBox.className = "bg-slate-950 p-6 rounded-2xl border border-slate-850 flex flex-col items-center justify-center text-center space-y-4";
+                repeatBox.innerHTML = `
+                    <div class="h-14 w-14 bg-indigo-900/30 border border-indigo-500/20 rounded-full flex items-center justify-center text-indigo-400 text-xl">🗣️</div>
+                    <button onclick="speak('${task.audioPrompt}')" class="bg-indigo-600 hover:bg-indigo-500 px-6 py-2.5 rounded-xl text-xs font-bold transition-all text-white">🔊 استمع للجملة الآن (Listen)</button>
+                `;
+
+                const inputDiv = document.createElement('div');
+                inputDiv.className = "space-y-2";
+                inputDiv.innerHTML = `
+                    <label class="block text-xs font-bold text-slate-300">اكتب الجملة التي سمعتها لتصحيح النطق والقواعد عبر الذكاء الاصطناعي:</label>
+                    <input type="text" id="speaking-text-input" class="w-full bg-slate-950 text-slate-200 px-4 py-3 rounded-xl border border-slate-850 text-sm focus:outline-none focus:border-indigo-500 english-font" placeholder="Type what you heard...">
+                `;
+
+                const submitBtn = document.createElement('button');
+                submitBtn.id = "speaking-eval-btn";
+                submitBtn.className = "w-full bg-indigo-600 hover:bg-indigo-500 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2";
+                submitBtn.innerText = "تقييم الإجابة المنطوقة بالذكاء الاصطناعي 🚀";
+                submitBtn.onclick = () => {
+                    const val = document.getElementById('speaking-text-input').value;
+                    evaluateWithGemini('Listen and Repeat Sentence Response', val, task.expectedText);
+                };
+
+                body.appendChild(repeatBox);
+                body.appendChild(inputDiv);
+                body.appendChild(submitBtn);
+            }
+
+            // 9. SPEAKING - INTERVIEW
+            else if (state.selectedSkill === 'speaking' && state.selectedTask === 'interview') {
+                const interviewBox = document.createElement('div');
+                interviewBox.className = "bg-slate-950 p-6 rounded-2xl border border-slate-850 text-center space-y-4";
+                interviewBox.innerHTML = `
+                    <div class="h-14 w-14 bg-pink-900/30 border border-pink-500/20 rounded-full flex items-center justify-center mx-auto text-pink-400 text-xl">🗣️</div>
+                    <p class="text-xs text-slate-400">السؤال الصوتي للمقابل الافتراضي:</p>
+                    <div class="flex justify-center gap-3">
+                        <button onclick="speak('${task.questionPrompt}')" class="bg-pink-600 hover:bg-pink-500 px-5 py-2 rounded-xl text-xs font-bold transition-all text-white">🔊 تشغيل سؤال المقابلة</button>
+                        <button onclick="toggleTranscript('interview-trans')" class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-medium text-slate-300 transition-all">عرض/إخفاء النص</button>
+                    </div>
+                    <p id="interview-trans" class="hidden text-sm font-semibold text-slate-200 mt-4 leading-relaxed max-w-xl mx-auto font-serif english-font">
+                        "${task.questionPrompt}"
+                    </p>
+                `;
+
+                const inputDiv = document.createElement('div');
+                inputDiv.className = "space-y-2";
+                inputDiv.innerHTML = `
+                    <label class="block text-xs font-bold text-slate-300">أدخل إجابتك الشفهية هنا ليتم تحليل قواعدها، طلاقتها ومفرداتها:</label>
+                    <textarea id="speaking-essay-area" class="w-full h-32 bg-slate-950 text-slate-200 p-4 rounded-2xl border border-slate-850 focus:outline-none focus:border-indigo-500 text-sm english-font" placeholder="I believe I am an excellent candidate for this scholarship..."></textarea>
+                `;
+
+                const submitBtn = document.createElement('button');
+                submitBtn.id = "speaking-eval-btn";
+                submitBtn.className = "w-full bg-indigo-600 hover:bg-indigo-500 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2";
+                submitBtn.innerText = "إرسال إجابة المقابلة لتقييم الذكاء الاصطناعي 🚀";
+                submitBtn.onclick = () => {
+                    const val = document.getElementById('speaking-essay-area').value;
+                    evaluateWithGemini('Scholarship Interview Response', val, task.questionPrompt);
+                };
+
+                body.appendChild(interviewBox);
+                body.appendChild(inputDiv);
+                body.appendChild(submitBtn);
+            }
+        }
+
+        // UTILS
+        function toggleTranscript(id) {
+            const block = document.getElementById(id);
+            if (block.classList.contains('hidden')) {
+                block.classList.remove('hidden');
+            } else {
+                block.classList.add('hidden');
+            }
+        }
+
+        // GRADING: COMPLETE THE WORDS
+        function gradeWordCompletion() {
+            const task = toeflQuestions.reading.complete_words;
+            let correctCount = 0;
+            const feedbackDetails = [];
+
+            Object.keys(task.missingWords).forEach(key => {
+                const userInput = (state.wordCompletionState[key] || '').toLowerCase().trim();
+                const correctAnswer = task.missingWords[key].toLowerCase().trim();
+                
+                if (userInput === correctAnswer || correctAnswer.endsWith(userInput) || userInput.includes(correctAnswer)) {
+                    correctCount++;
+                    feedbackDetails.push(`✅ الكلمة "${task.missingWords[key]}" صحيحة!`);
+                } else {
+                    feedbackDetails.push(`❌ الكلمة "${task.missingWords[key]}" غير صحيحة. إجابتك: "${userInput || 'فارغ'}"، الصحيح هو: "${task.missingWords[key]}"`);
+                }
+            });
+
+            const scorePct = correctCount / Object.keys(task.missingWords).length;
+            let score = 1.0 + (scorePct * 5.0);
+            score = Math.round(score * 2) / 2;
+
+            renderLocalFeedback(score, `أحسنت! لقد أجبت بشكل صحيح على ${correctCount} من أصل ${Object.keys(task.missingWords).length} كلمات.`, null, feedbackDetails);
+
+            // Update Progress
+            state.progressData.reading = Math.min(100, state.progressData.reading + 20);
+            state.estimatedScore = Math.round(((state.estimatedScore + score) / 2) * 2) / 2;
+            syncLocalStorage();
+        }
+
+        // GRADING: MCQ QUESTIONS
+        function gradeMCQ(selectedIdx, correctIdx, explanation, skill) {
+            const isCorrect = selectedIdx === correctIdx;
+            const score = isCorrect ? 6.0 : 1.5;
+
+            const summary = isCorrect ? "إجابة صحيحة تماماً!" : "للأسف، الإجابة غير صحيحة.";
+            renderLocalFeedback(score, summary, explanation, []);
+
+            // Update state
+            state.progressData[skill] = Math.min(100, state.progressData[skill] + 25);
+            state.estimatedScore = Math.round(((state.estimatedScore + score) / 2) * 2) / 2;
+            syncLocalStorage();
+        }
+
+        // SENTENCE BUILDER HANDLERS
+        function selectScrambleWord(word, btnElement) {
+            if (state.sentenceBuilderOrder.includes(word)) {
+                state.sentenceBuilderOrder = state.sentenceBuilderOrder.filter(w => w !== word);
+                btnElement.className = "px-3 py-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded-xl text-sm transition-all";
+            } else {
+                state.sentenceBuilderOrder.push(word);
+                btnElement.className = "px-3 py-2 bg-indigo-900/50 hover:bg-slate-800 border border-indigo-500/30 text-indigo-300 rounded-xl text-sm transition-all";
+            }
+
+            // Update Output Box
+            const outputBox = document.getElementById('sentence-output-box');
+            outputBox.innerHTML = '';
+            if (state.sentenceBuilderOrder.length === 0) {
+                outputBox.innerHTML = `<p class="text-xs text-slate-500 font-medium">اضغط على الكلمات المبعثرة بالأسفل لبناء جملتك...</p>`;
+            } else {
+                state.sentenceBuilderOrder.forEach((w) => {
+                    outputBox.innerHTML += `
+                        <span class="px-3 py-1 bg-indigo-950/80 text-indigo-200 border border-indigo-500/20 rounded-xl text-sm font-medium m-0.5">${w}</span>
+                    `;
+                });
+            }
+        }
+
+        function resetSentenceBuilder() {
+            state.sentenceBuilderOrder = [];
+            renderExercise();
+        }
+
+        function gradeSentenceBuilder() {
+            const task = toeflQuestions.writing.sentence_builder;
+            const userSentence = state.sentenceBuilderOrder.join(' ').trim();
+            const correctSentence = task.correctSentence;
+
+            const isCorrect = userSentence.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"") === 
+                              correctSentence.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
+
+            const score = isCorrect ? 6.0 : 2.0;
+            const summary = isCorrect ? "إجابة ممتازة!" : "محاولة جيدة، حاول مرة أخرى لمعرفة الترتيب الصحيح.";
+            const details = isCorrect 
+                ? ["ترتيب رائع! الجملة سليمة نحوياً ومطابقة بنسبة 100%."]
+                : [`الصياغة المقترحة: ${correctSentence}`];
+
+            renderLocalFeedback(score, summary, null, details);
+
+            state.progressData.writing = Math.min(100, state.progressData.writing + 15);
+            state.estimatedScore = Math.round(((state.estimatedScore + score) / 2) * 2) / 2;
+            syncLocalStorage();
+        }
+
+        // RENDER LOCAL FEEDBACK
+        function renderLocalFeedback(score, summary, explanation, details = []) {
+            const block = document.getElementById('feedback-block');
+            block.className = "bg-slate-900 border border-indigo-500/30 rounded-3xl p-6 space-y-4 animate-fade-in";
+            
+            let detailsListHtml = '';
+            if (details.length > 0) {
+                detailsListHtml = '<ul class="space-y-1.5 text-xs text-slate-400">';
+                details.forEach(item => {
+                    detailsListHtml += `<li>${item}</li>`;
+                });
+                detailsListHtml += '</ul>';
+            }
+
+            block.innerHTML = `
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <h4 class="text-sm font-bold text-slate-200">النتيجة والتقييم اللغوي الفوري:</h4>
+                    <span class="bg-indigo-900/60 text-indigo-300 text-xs font-mono font-bold px-3 py-1 rounded-full">
+                        الدرجة التقريبية: ${score.toFixed(1)} / 6.0
+                    </span>
+                </div>
+                <p class="text-sm font-semibold text-slate-200">${summary}</p>
+                ${explanation ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-850 text-xs text-slate-300 leading-relaxed">💡 **توضيح الاختبار:** ${explanation}</div>` : ''}
+                ${detailsListHtml}
+            `;
+            
+            block.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- INTERACTIVE GEMINI AI ASSESSOR ---
+        async function evaluateWithGemini(taskType, userResponse, promptContext) {
+            const submitBtn = document.getElementById(state.selectedSkill === 'speaking' ? 'speaking-eval-btn' : 'ai-eval-btn');
+            
+            if (!state.apiKey) {
+                alert("فضلاً قم بإدخال مفتاح الـ API المجاني الخاص بك أولاً من الإعدادات بالأعلى لتفعيل مصحح الذكاء الاصطناعي.");
+                toggleApiKeyModal(true);
+                return;
+            }
+
+            if (!userResponse || userResponse.trim().length < 10) {
+                alert("فضلاً اكتب إجابة كافية لا تقل عن 10 حروف ليتمكن الذكاء الاصطناعي من تقييمها.");
+                return;
+            }
+
+            // Loading UI State
+            const originalBtnText = submitBtn.innerText;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-indigo-400" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                جاري توليد التقييم الفعلي بالذكاء الاصطناعي...
+            `;
+
+            const systemPrompt = `You are an official ETS TOEFL iBT 2026 Expert Assessor.
+Analyze the user's response for the task type "${taskType}" based on the real-world prompt: "${promptContext}".
+Evaluate strictly using the CEFR-aligned 2026 TOEFL scale from 1.0 to 6.0 (increments of 0.5, e.g., 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0).
+Produce a highly actionable feedback strictly in JSON format (without any markdown blocks or outer backticks). Use the exact keys outlined below:
+{
+  "score": 4.5,
+  "cefr": "B2",
+  "strengths": ["list of structural/grammatical strengths in Arabic"],
+  "weaknesses": ["list of mistakes/grammatical issues found in Arabic"],
+  "corrections": "Write a completely rewritten, perfect, and natural version of the user's text to teach them",
+  "suggestions": ["list of 3 specific tips for vocabulary/grammar enhancement in Arabic"],
+  "detailedFeedback": "A professional paragraph in Arabic summarizing their level, coherence, and next steps"
+}`;
+
+            const apiPayload = {
+                contents: [{
+                    parts: [{
+                        text: `Evaluate this user response: "${userResponse}"`
+                    }]
+                }],
+                systemInstruction: {
+                    parts: [{
+                        text: systemPrompt
+                    }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json"
+                }
+            };
+
+            // Exponential backoff fetch
+            const fetchWithRetry = async (url, options, retries = 5, delay = 1000) => {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP Error Status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    if (retries > 0) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        return fetchWithRetry(url, options, retries - 1, delay * 2);
+                    } else {
+                        throw error;
+                    }
+                }
+            };
+
+            const targetUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${state.apiKey}`;
+
+            try {
+                const data = await fetchWithRetry(targetUrl, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(apiPayload)
+                });
+
+                const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (rawText) {
+                    const result = JSON.parse(rawText);
+                    renderAiFeedbackBlock(result, 'feedback-block');
+                    
+                    // Update stats
+                    if (result.score) {
+                        const parsedScore = parseFloat(result.score);
+                        state.estimatedScore = Math.round(((state.estimatedScore + parsedScore) / 2) * 2) / 2;
+                        
+                        const currentSkill = state.selectedSkill;
+                        state.progressData[currentSkill] = Math.min(100, state.progressData[currentSkill] + 30);
+                        syncLocalStorage();
+                    }
+                } else {
+                    throw new Error("استجابة خالية من خادم الذكاء الاصطناعي.");
+                }
+            } catch (err) {
+                console.error(err);
+                alert("حدث خطأ أثناء الاتصال بالذكاء الاصطناعي. تأكد من صحة مفتاح الـ API وصلاحية الإنترنت.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = originalBtnText;
+            }
+        }
+
+        // RENDER DETAILED AI FEEDBACK BOX
+        function renderAiFeedbackBlock(data, containerId) {
+            const container = document.getElementById(containerId);
+            container.classList.remove('hidden');
+            container.className = "bg-gradient-to-tr from-indigo-950/20 via-slate-900 to-slate-900 border border-indigo-500/30 rounded-3xl p-6 space-y-6 animate-fade-in";
+
+            let strengthsHtml = '';
+            data.strengths?.forEach(str => {
+                strengthsHtml += `<li class="flex items-start gap-1.5"><span class="text-emerald-400 shrink-0">•</span><span>${str}</span></li>`;
+            });
+
+            let weaknessesHtml = '';
+            data.weaknesses?.forEach(weak => {
+                weaknessesHtml += `<li class="flex items-start gap-1.5"><span class="text-red-400 shrink-0">•</span><span>${weak}</span></li>`;
+            });
+
+            let suggestionsHtml = '';
+            data.suggestions?.forEach((sug, idx) => {
+                suggestionsHtml += `<li class="flex items-start gap-1.5"><span class="text-indigo-400 shrink-0">${idx+1}.</span><span>${sug}</span></li>`;
+            });
+
+            container.innerHTML = `
+                <div class="flex items-center justify-between border-b border-slate-850 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 font-bold">AI</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-100">تحليل الأداء الدقيق TOEFL 2026</h4>
+                            <p class="text-[10px] text-slate-400">مبني على المعايير الرسمية لـ ETS</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[9px] text-slate-400 font-bold">الدرجة المقدرة</span>
+                        <span class="text-xl font-black text-indigo-400">${data.score} / 6.0</span>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-950/80 rounded-2xl border border-slate-850">
+                    <span class="block text-[10px] text-indigo-400 font-bold mb-1">التقييم التشخيصي الشامل:</span>
+                    <p class="text-xs text-slate-300 leading-relaxed">${data.detailedFeedback}</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-emerald-950/10 border border-emerald-500/20 rounded-2xl space-y-2">
+                        <span class="block text-[10px] text-emerald-400 font-bold">💪 نقاط القوة المكتشفة:</span>
+                        <ul class="space-y-1 text-xs text-slate-300">${strengthsHtml}</ul>
+                    </div>
+                    <div class="p-4 bg-red-950/10 border border-red-500/20 rounded-2xl space-y-2">
+                        <span class="block text-[10px] text-red-400 font-bold">⚠️ أخطاء ونقاط ضعف بحاجة لمعالجة:</span>
+                        <ul class="space-y-1 text-xs text-slate-300">${weaknessesHtml}</ul>
+                    </div>
+                </div>
+
+                ${data.corrections ? `
+                    <div class="p-4 bg-slate-950 rounded-2xl border border-indigo-500/20 space-y-2">
+                        <span class="block text-[10px] text-indigo-300 font-bold">✨ النسخة الاحترافية المقترحة لتعلم الصياغة:</span>
+                        <p class="text-xs text-slate-300 leading-relaxed font-serif italic english-font">"${data.corrections}"</p>
+                    </div>
+                ` : ''}
+
+                ${suggestionsHtml ? `
+                    <div class="p-4 bg-slate-950/40 border border-slate-800 rounded-2xl space-y-2">
+                        <span class="block text-[10px] text-slate-400 font-bold">💡 نصائح مخصصة لتطوير مستواك:</span>
+                        <ul class="space-y-1 text-xs text-slate-300">${suggestionsHtml}</ul>
+                    </div>
+                ` : ''}
+            `;
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- TUTOR SECTION ASSESSOR ---
+        async function evaluateCustomWriting() {
+            const prompt = document.getElementById('custom-prompt').value;
+            const response = document.getElementById('custom-response').value;
+            const btn = document.getElementById('tutor-submit-btn');
+
+            if (!state.apiKey) {
+                alert("فضلاً قم بإدخال مفتاح الـ API المجاني أولاً من الإعدادات بالأعلى لتفعيل مصحح الذكاء الاصطناعي.");
+                toggleApiKeyModal(true);
+                return;
+            }
+
+            if (!response || response.trim().length < 10) {
+                alert("فضلاً اكتب نصاً كاملاً لا يقل عن 10 كلمات ليتم تحليله بشكل دقيق.");
+                return;
+            }
+
+            const originalBtnText = btn.innerText;
+            btn.disabled = true;
+            btn.innerHTML = `جاري تقييم مقالك بمقاييس 2026...`;
+
+            const systemPrompt = `You are an official ETS TOEFL iBT 2026 Expert Assessor.
+Evaluate the user's custom response. Prompt/Context: "${prompt}".
+Evaluate strictly using the CEFR-aligned 2026 TOEFL scale from 1.0 to 6.0 (increments of 0.5).
+Produce a highly actionable feedback strictly in JSON format (without any markdown blocks or outer backticks). Use the exact keys:
+{
+  "score": 4.5,
+  "cefr": "B2",
+  "strengths": ["list in Arabic"],
+  "weaknesses": ["list in Arabic"],
+  "corrections": "Perfect rewritten version",
+  "suggestions": ["3 tips in Arabic"],
+  "detailedFeedback": "coherence & summary paragraph in Arabic"
+}`;
+
+            const apiPayload = {
+                contents: [{
+                    parts: [{ text: `Evaluate this user response: "${response}"` }]
+                }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json"
+                }
+            };
+
+            const targetUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${state.apiKey}`;
+
+            try {
+                const res = await fetch(targetUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(apiPayload)
+                });
+                const data = await res.json();
+                const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (rawText) {
+                    const result = JSON.parse(rawText);
+                    renderAiFeedbackBlock(result, 'tutor-feedback');
+                } else {
+                    throw new Error("Empty response");
+                }
+            } catch (err) {
+                console.error(err);
+                alert("حدث خطأ أثناء تقييم النص. يرجى مراجعة صلاحية الـ API Key ومحاولة الاتصال مرة أخرى.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = originalBtnText;
+            }
+        }
+    </script>
+</body>
+</html>
+
+```
